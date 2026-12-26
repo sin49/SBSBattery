@@ -467,8 +467,8 @@ public class PlayerHandler : MonoBehaviour
         Changing = true;
         changedimentiosnsfxEvent.Invoke();
         CorutineRegisterEvent?.Invoke();
-        //3D로 갈 때는 카메라 먼저 이 후 이벤트
-        //2D로 갈 때는 반대로 이벤트 이 후 카메라
+        //3D로 갈 때는 이벤트 먼저, 그 후 카메라
+        //2D로 갈 때는 카메라 먼저, 그 후 이벤트
         CurrentCamera.GetComponent<CameraManager_Switching2D3D>()
          .trans3D = !CurrentCamera.GetComponent<CameraManager_Switching2D3D>()
          .trans3D;
@@ -476,7 +476,7 @@ public class PlayerHandler : MonoBehaviour
 
         if (CurrentCamera.GetComponent<CameraManager_Switching2D3D>()
             .trans3D)
-        {//3D에서 2D로
+        {//2D에서 3D로
 
             yield return StartCoroutine(InvokeDimensionEvent());
 
